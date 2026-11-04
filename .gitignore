@@ -1,0 +1,18 @@
+# Personal athlete data: never commit to this public repo
+/private/
+/athlete.md
+/injuries.md
+/goals.md
+/preferences.md
+/plan.md
+/notes/
+/history/
+/garmin-data/
+
+# Keys and tokens
+.env
+.env.*
+*.key
+*.pem
+*.token
+secrets/
