@@ -159,7 +159,7 @@ The athlete has accepted storing health data on a rented server and sending it t
 - Keys and tokens never go in the repo.
 - Profile files, `notes/`, `history/`, and Garmin data never go in this public repo. They live on the server or in a separate private location.
 
-Messages also pass through Telegram. Telegram bot chats aren't end-to-end encrypted, so coaching messages containing health details are visible to Telegram's systems. This wasn't covered when the athlete accepted the data flow, so confirm it before launch.
+Messages also pass through Telegram. Telegram bot chats aren't end-to-end encrypted, so coaching messages containing health details are visible to Telegram's systems. The athlete has accepted this and chosen to stay on Telegram.
 
 ## Delivery order
 
@@ -173,9 +173,9 @@ Messages also pass through Telegram. Telegram bot chats aren't end-to-end encryp
 
 ## Open items
 
-### Must resolve before relying on the key
+### Accepted risks
 
-- **Garmin key terms:** the athlete needs to read the terms behind the login, especially on sending data to an outside AI service. A commenter quotes a ban on AI use, but it wasn't in the agreements checked, and §15.10 of the March 2026 agreement allows AI processing with a transparency statement and consent. A real ban would change this design.
+- **Garmin key terms:** the athlete considers the key suitable for this project because it's meant for hobbyist use, and has accepted the risk. A commenter quotes a ban on AI use, but it wasn't in the agreements checked, and §15.10 of the March 2026 agreement allows AI processing with a transparency statement and consent. If Garmin's terms turn out to prohibit sending data to an outside AI service, this design would need to change.
 
 ### Verify during the build
 
