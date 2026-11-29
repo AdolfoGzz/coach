@@ -1,10 +1,17 @@
 # Personal athlete data: never commit to this public repo
 /private/
 /athlete.md
-/injuries.md
+/body.md
+/races.md
 /goals.md
-/preferences.md
+/usual-week.md
+/equipment.md
+/coaching.md
+/principles.md
 /plan.md
+/plan.yaml
+/injuries.md
+/preferences.md
 /notes/
 /history/
 /garmin-data/

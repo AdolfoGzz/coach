@@ -80,7 +80,7 @@ _Avoid_: Problem, issue
 Information is grouped by how it changes, then by topic.
 
 **Profile**:
-What is true about the athlete until they say otherwise. Changes rarely, and only with the athlete's approval.
+What is true about the athlete, and the Coaching principles they've approved, until they say otherwise. Changes rarely, and only with the athlete's approval.
 _Avoid_: Settings, preferences (as the umbrella term)
 
 **Usual week**:
@@ -110,6 +110,10 @@ A condensed version of an older stretch of the Log, loaded instead of the full d
 **Context review**:
 A monthly pass, inside a Week proposal, that asks about stale Profile entries, flags where the Profile contradicts the Log, and regenerates Summaries. Changes nothing in the Profile without approval.
 _Avoid_: Profile review, cleanup, cleanse
+
+**Coaching principle**:
+A training rule the athlete has approved, recorded with its reason or source. Part of the Profile. It guides the coach's judgement; it is not one of the load rules.
+_Avoid_: Guideline, protocol, rule (alone)
 
 **Garmin data**:
 What the watch recorded, kept apart from the Profile, Plan, and Log.
