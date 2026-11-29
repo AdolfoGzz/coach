@@ -6,3 +6,4 @@ This repo is public, so the Profile, Plan, Log, and Garmin data never enter it o
 
 - Deleting all athlete data means deleting every object version in the bucket plus the instance volume, not just the current files. This is a script, not a manual step.
 - The server has no inbound ports; access is through SSM Session Manager.
+- **Exception before deploy:** until the coach is deployed, a temporary copy of real athlete data may live on the development machine, only under the git-ignored `private/` folder. Deploying moves it to AWS and deletes the local copy. Garmin responses committed as test fixtures are scrubbed of anything personal first.

@@ -202,13 +202,16 @@ The first target is the athlete's rank-1 Race. It should ship as early as possib
 
 ### Delivery order
 
-1. Server, Telegram bot, watchdog and failure alerts.
+The coach runs locally until chat works, then moves to AWS. Before deploy, all real athlete data lives only under the git-ignored `private/` folder (ADR-0002's pre-deploy exception). The tickets in `issues/` hold the exact order and blocking edges.
+
+1. Walking skeleton: a local bot that answers only the athlete's chat and logs every message.
 2. Read Garmin data and store it, including the backfill.
-3. Intake interview, producing the Profile (Coaching principles start empty).
-4. Chat replies (chat logging starts here so no history is lost), then the morning message.
-5. Week proposal and One-off changes, with the change gate and buttons.
-6. Summaries and loading them; the Context review.
-7. Right after the first version: the Activity review.
+3. Claude runner, proposals with approval buttons, the intake interview, then chat with full context.
+4. Deploy to AWS: infrastructure, systemd with the S3 mirror (moving local data and deleting the local copy), the delete-everything script, the watchdog and its alerts.
+5. Plan, Week proposal, change gate and One-off changes (can run alongside step 4).
+6. Activity matching, then the morning message (needs the always-on deploy).
+7. Race lifecycle, Summaries and the Context review.
+8. Right after the first version: the Activity review.
 
 ## Testing Decisions
 

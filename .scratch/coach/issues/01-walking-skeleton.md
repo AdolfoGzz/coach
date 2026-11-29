@@ -1,0 +1,17 @@
+# 01: Walking skeleton: a local bot that answers only you
+
+**What to build:** The athlete messages the Telegram bot from their own chat and gets a reply; messages from any other chat are ignored. Every message, in and out, is written to that day's Log file. Underneath, this sets up the Coach event interface (chat message, button press, scheduler tick, new Garmin data) and the test harness with fake Telegram and a controllable clock, so every later ticket tests through the same seam.
+
+**Blocked by:** None (can start immediately)
+
+**Human prerequisite:** Create the bot with BotFather and provide the token and your chat ID (a `/wizard` script can capture them into `.env`).
+
+**Status:** ready-for-agent
+
+- [ ] A message from the athlete's chat ID gets a reply; a message from any other chat gets none and is not logged
+- [ ] Both messages of each exchange are appended to the day's Log file, never edited
+- [ ] Tests send events through the Coach event interface and assert on fake-Telegram output and the Log, with no real network
+- [ ] The clock is injectable, and day boundaries in the Log follow it
+- [ ] Bot token and chat ID come from the environment, never the repo
+- [ ] All real athlete data written by this ticket lives under the git-ignored `private/` folder (ADR-0002 pre-deploy exception); `git status` shows nothing new after a local run.
+- [ ] Live check, recorded in the spec's "Verify during the build": the bot can send a message first after the athlete has messaged it once
