@@ -1,0 +1,3 @@
+# The model proposes, code applies
+
+Claude never edits the Plan, Profile, or Log directly, and never calls Garmin to change anything. It reads freely through read tools, but every change goes through a proposal tool. Code then classifies the change (adds load, load-neutral, or reduction) from the structured Plan, applies it right away if the rules allow, or sends it to the athlete with Approve and Reject buttons. This keeps the coaching rules enforced even when the model is wrong, and it means features with real-world effects, like pushing workouts to the watch, are driven by code after approval, never by the model.
