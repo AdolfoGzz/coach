@@ -1,0 +1,34 @@
+[project]
+name = "coach"
+version = "0.1.0"
+description = "Personal AI coach over Telegram"
+authors = [
+    { name = "Adolfo Gonzalez", email = "118020837+AdolfoGzz@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+]
+
+[project.scripts]
+coach = "coach.main:main"
+coach-send = "coach.main:send"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+]

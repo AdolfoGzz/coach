@@ -39,3 +39,9 @@
 *.pem
 *.token
 secrets/
+
+# Python tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

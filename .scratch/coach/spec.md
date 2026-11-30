@@ -277,7 +277,7 @@ Nothing has been tested live; these come from documentation and community source
 - Garmin's exact list of activity type keys and exercise identifiers.
 - Whether the Personal API can push workouts to the watch.
 - How long watch sync takes, and what polling rate is safe. Garmin publishes no rate limit.
-- That a Telegram bot can message first once the athlete has messaged it.
+- That a Telegram bot can message first once the athlete has messaged it. **Confirmed 2026-11-30**: `coach-send` delivered a message to the athlete's chat with no incoming message pending (ticket 01).
 
 
 ### Sources
