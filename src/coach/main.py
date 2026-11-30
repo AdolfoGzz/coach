@@ -2,7 +2,7 @@
 
     TELEGRAM_BOT_TOKEN  the bot's token from BotFather
     TELEGRAM_CHAT_ID    the athlete's chat ID; every other chat is ignored
-    COACH_DATA_DIR      where athlete data lives (default: private/, git-ignored)
+    COACH_DATA_DIR      where athlete data lives (default: the repo's git-ignored private/)
 
 Run with `uv run --env-file .env coach`.
 """
@@ -14,10 +14,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from coach.core import Coach
+from coach.log import Log
 from coach.ports import SystemClock
 from coach.telegram import TelegramBot, TelegramError
 
 RETRY_SECONDS = 5
+# The repo root, so the default data dir doesn't depend on where the bot is started.
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 @dataclass(frozen=True)
@@ -39,7 +42,7 @@ def load_config() -> Config:
     return Config(
         token=os.environ["TELEGRAM_BOT_TOKEN"],
         chat_id=chat_id,
-        data_dir=Path(os.environ.get("COACH_DATA_DIR", "private")),
+        data_dir=Path(os.environ.get("COACH_DATA_DIR", REPO_ROOT / "private")),
     )
 
 
@@ -66,11 +69,15 @@ def main() -> None:
 
 
 def send() -> None:
-    """Send one message to the athlete first, without waiting for them: `coach-send "text"`."""
+    """Send one message to the athlete first, without waiting for them: `coach-send "text"`.
+
+    A manual tool for the send-first live check. The message is logged like any other.
+    """
     config = load_config()
     text = " ".join(sys.argv[1:]) or "Hello from your coach."
     try:
         TelegramBot(config.token).send(config.chat_id, text)
     except TelegramError as e:
         sys.exit(f"Send failed: {e}")
+    Log(config.data_dir).append_chat(SystemClock().now(), "coach", text)
     print("Sent.")

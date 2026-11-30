@@ -49,7 +49,10 @@ class TelegramBot:
             response = self._client.post(method, json=payload)
         except httpx.HTTPError as e:
             raise TelegramError(f"{method}: {type(e).__name__}") from None
-        body = cast(dict[str, Any], response.json())
+        try:
+            body = cast(dict[str, Any], response.json())
+        except ValueError:
+            raise TelegramError(f"{method}: HTTP {response.status_code}: response was not JSON") from None
         if not body.get("ok"):
             raise TelegramError(
                 f"{method}: HTTP {response.status_code}: {body.get('description', 'no description')}"
