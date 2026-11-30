@@ -18,4 +18,5 @@
 
 ## Comments
 
-- 2026-11-30: Implemented. Run with `uv run --env-file .env coach`; send first with `uv run --env-file .env coach-send "text"`. Tests drive `Coach.handle(event)` through the harness in `tests/harness.py` (fake Telegram, controllable clock, temp data dir). Live send-first check passed. The full round trip (athlete messages, bot replies) still needs one manual try by the athlete.
+- 2026-11-30: Implemented. Run with `uv run --env-file .env coach`; send first with `uv run --env-file .env coach-send "text"`. Tests drive `Coach.handle(event)` through the harness in `tests/harness.py` (fake Telegram, controllable clock, temp data dir). Live send-first check passed. The full round trip was also seen live: the athlete's "Hello" got a reply, and both lines landed in `private/log/2026-11-30.md`.
+- 2026-11-30: Left for later tickets: `SystemClock` uses the host timezone, so set the athlete's timezone on EC2 or Log day boundaries fall at UTC midnight (ticket 09/10). `REPO_ROOT` from `__file__` only works with uv's editable install; the deploy should set `COACH_DATA_DIR` explicitly. `allowed_updates` must add `callback_query` when buttons arrive (ticket 06).

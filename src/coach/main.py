@@ -42,7 +42,7 @@ def load_config() -> Config:
     return Config(
         token=os.environ["TELEGRAM_BOT_TOKEN"],
         chat_id=chat_id,
-        data_dir=Path(os.environ.get("COACH_DATA_DIR", REPO_ROOT / "private")),
+        data_dir=Path(os.environ.get("COACH_DATA_DIR") or REPO_ROOT / "private"),
     )
 
 
