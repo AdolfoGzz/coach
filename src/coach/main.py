@@ -61,6 +61,12 @@ def main() -> None:
         try:
             for message in bot.poll():
                 coach.handle(message)
+                # One line per message, never its text, so a wrong TELEGRAM_CHAT_ID shows up at once.
+                if message.chat_id == config.chat_id:
+                    print("Answered a message from the athlete.", flush=True)
+                else:
+                    print(f"Ignored a message from chat {message.chat_id} "
+                          "(not TELEGRAM_CHAT_ID).", flush=True)
         except TelegramError as e:
             print(f"Telegram error, retrying in {RETRY_SECONDS}s: {e}", file=sys.stderr, flush=True)
             time.sleep(RETRY_SECONDS)
