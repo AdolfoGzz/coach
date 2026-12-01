@@ -6,7 +6,7 @@ Issues live as local markdown files under `.scratch/<feature-slug>/`. See `docs/
 
 ### Triage labels
 
-Uses the five default roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+Uses the five default roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, plus `done` for tickets whose acceptance criteria are met. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
