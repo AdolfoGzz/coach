@@ -1,3 +1,7 @@
+## Checks
+
+`uv run pyright && uv run pytest -q`. The pre-commit hook in `scripts/hooks/` runs them and blocks secrets and `private/` data; enable it per clone with `git config core.hooksPath scripts/hooks`.
+
 ## Agent skills
 
 ### Issue tracker

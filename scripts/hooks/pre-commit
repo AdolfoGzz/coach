@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Pre-commit guardrail. Enable once per clone:  git config core.hooksPath scripts/hooks
+#
+# 1. Athlete data and secrets never enter this public repo (ADR-0002).
+# 2. Typecheck and tests pass.
+#
+# Matches are reported by file name only, so a leaked secret is never echoed.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+fail=0
+
+# Staged paths that must never be committed.
+while IFS= read -r path; do
+  case "$path" in
+    private/*|.env|.env.*|*/.env|*/.env.*)
+      echo "pre-commit: refusing to commit '$path' (athlete data or secrets; see ADR-0002)." >&2
+      fail=1 ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+# Staged content that looks like a secret.
+patterns=('[0-9]{8,10}:[A-Za-z0-9_-]{35}')  # Telegram bot token shape
+if [[ -f .env ]]; then
+  # Exact values of the real secrets, read without printing them.
+  while IFS='=' read -r key value; do
+    value="${value%\"}"; value="${value#\"}"
+    case "$key" in
+      TELEGRAM_BOT_TOKEN|TELEGRAM_CHAT_ID|*_KEY|*_SECRET|*_TOKEN)
+        [[ ${#value} -ge 6 ]] && patterns+=("$(printf '%s' "$value" | sed 's/[][\.*^$/+?(){}|-]/\\&/g')") ;;
+    esac
+  done < <(grep -E '^[A-Z_]+=' .env)
+fi
+for pattern in "${patterns[@]}"; do
+  if hits=$(git diff --cached --name-only -G"$pattern" --diff-filter=ACMR) && [[ -n "$hits" ]]; then
+    while IFS= read -r path; do
+      echo "pre-commit: '$path' adds a line that looks like a token, key or chat ID." >&2
+    done <<< "$hits"
+    fail=1
+  fi
+done
+
+if [[ $fail -ne 0 ]]; then
+  echo "pre-commit: commit blocked. Unstage the file or remove the secret." >&2
+  exit 1
+fi
+
+uv run pyright
+uv run pytest -q
